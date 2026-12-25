@@ -180,7 +180,7 @@ function drawFrame(surface,time,edit){
       c.save();c.globalAlpha=.079;c.translate(-((step*73)%255),-((step*131)%255))
       c.fillStyle=c.createPattern(artwork.paper,'repeat');c.fillRect(0,0,1510,2250);c.restore()
     }
-    if((edit.captions||a.line!==original[j].line)&&active('type')){
+    if(edit.captions&&active('type')){
       const words=a.line.split(/\s+/),now=cursorWord(a,time)
       const message=words.slice(5*Math.floor(now/5),5*Math.floor(now/5)+5).join(' ')
       c.font='750 53px Public'

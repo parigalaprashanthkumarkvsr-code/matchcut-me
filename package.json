@@ -1,6 +1,6 @@
 {
   "name": "matchcut-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Optional local MP4 renderer for MatchCut Studio",
   "license": "MIT",

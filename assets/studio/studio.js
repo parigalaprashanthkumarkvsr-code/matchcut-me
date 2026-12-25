@@ -58,6 +58,7 @@ function controls(){
   $('projectName').title=project.name
   document.title='MatchCut Studio — '+project.name
   document.querySelector('[data-act=cc]').classList.toggle('enabled',project.captions)
+  if(idx>=0){curve(getScene());transformUI(getScene())}
 }
 function range(r,v){
   r.value=v;r.style.setProperty('--v',100*(v-r.min)/(r.max-r.min)+'%')
@@ -214,6 +215,9 @@ monitor.addEventListener('pointerdown',showMonitorTools)
 monitor.addEventListener('pointerleave',()=>monitor.classList.remove('tools-visible'))
 function modal(title,body){
   setPlay(false)
+  // Escape may queue the old dialog's close event after the next dialog opens.
+  // Preserve the transform controls before replacing the dialog contents.
+  if($('body').contains($('settings')))document.querySelector('.settings-home').append($('settings'))
   $('body').querySelectorAll('audio').forEach(el=>el.pause())
   $('modalTitle').textContent=title;$('body').innerHTML=body
   $('dialog').showModal();$('body').scrollTop=0
@@ -231,10 +235,13 @@ function editScript(){
     e.preventDefault()
     const fields=all('.speech')
     if(fields.some(row=>!row.querySelector('textarea').value.trim()))return
+    const changed=fields.some((row,i)=>row.querySelector('textarea').value.trim()!==project.scenes[i].line)
     fields.forEach((row,i)=>{
       const [line,direction,rest]=row.querySelectorAll('textarea,input')
       Object.assign(project.scenes[i],{line:line.value.trim(),emotion:direction.value.trim(),rest:+rest.value})
     })
+    if(changed)project.captions=true
+    stillFrames.length=0
     save();refresh();dismiss()
   }
 }
@@ -315,7 +322,9 @@ async function recover(){
 function adjust(){
   modal('Transform · '+getScene().name,'<div id="sliders"></div><div class="row">'+btn('reset','Reset motion')+btn('dismiss','Done',true)+'</div>')
   $('sliders').append($('settings'))
-  $('dialog').addEventListener('close',()=>document.querySelector('.settings-home').append($('settings')),{once:true})
+  $('dialog').addEventListener('close',()=>{
+    if(!$('dialog').open)document.querySelector('.settings-home').append($('settings'))
+  },{once:true})
 }
 function imports(){
   modal('Import media','<p>Add a voice track or change the words in this '+LENGTH+'-second project.</p>'+choice('paste','FileText','Script','Paste text or open a .txt file')+audioKeys.map((k,i)=>choice('add-'+k,tracks[i+3][2],tracks[i+3][1],clips[k]?'Replace '+clips[k].name:'Add an audio file')).join(''))
@@ -353,7 +362,7 @@ function action(k){
     prev:()=>seek(project.scenes[Math.max(0,idx-1)].start),next:()=>seek(project.scenes[(idx+1)%original.length].start),
     loop:()=>{loop=!loop;$('loop').classList.toggle('enabled',loop);$('loop').setAttribute('aria-pressed',loop)},
     more:()=>setZoom(zoom+.5),less:()=>setZoom(zoom-.5),fit:()=>setZoom(1),
-    cc:()=>{project.captions=!project.captions;controls();save();draw(true)},
+    cc:()=>{project.captions=!project.captions;controls();save();draw(true);refreshPosters()},
     focus:()=>{document.body.classList.toggle('focus');showMonitorTools()},
     fullscreen:async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('Use F11 to enter fullscreen')}},
     search:()=>{const f=$('search');f.hidden=!f.hidden;f.value='';f.oninput();if(!f.hidden)f.focus()},

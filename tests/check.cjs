@@ -44,6 +44,24 @@ async function run(){
     })
     await page.waitForFunction(()=>clock>.1)
     await page.evaluate(()=>{setPlay(false);seek(0)})
+    await page.evaluate(()=>{
+      const s=getScene()
+      s.scale=115
+      editScript()
+      document.querySelector('.speech textarea').value='A fresh caption.'
+      document.querySelector('#edit').requestSubmit()
+      if(!project.captions)throw Error('Line edit did not enable captions')
+      action('cc')
+      if(project.captions)throw Error('Captions failed to turn off')
+      if(document.querySelector('[data-transform=scale]').value!=='115'||
+         document.querySelector('[data-ease].selected')?.dataset.ease!==s.ease)
+        throw Error('Lost transform controls after toggling captions')
+      const cv=makeCanvas(180,320),g=cv.getContext('2d',{alpha:false})
+      const labels=[],write=g.fillText.bind(g)
+      g.fillText=(text,...args)=>{labels.push(text);write(text,...args)}
+      drawFrame(cv,shotTimes[0],project)
+      if(labels.includes('A fresh caption.'))throw Error('Hidden captions were rendered')
+    })
     for(const [width,height] of [[1920,1080],[1366,768],[1280,800],[1024,768]]){
       await page.setViewportSize({width,height})
       const valid=await page.evaluate(()=>{
