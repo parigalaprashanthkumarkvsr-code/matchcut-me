@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.py[co]
+dist/
+.env*
+.DS_Store
+*.html
+!assets/studio/index.html
+*.mp4
+*.zip
+*.log
+work/

@@ -1,0 +1,49 @@
+{
+  "name": "Air Mail",
+  "audio": {"music": "air-mail.mp3"},
+  "poster": 7.03,
+  "scenes": [
+    {
+      "name": "Draft", "seconds": 2.1,
+      "kicker": "Some ideas", "title": "STAY PUT.", "note": "01   /   THE DRAFT",
+      "line": "Some ideas stay put.", "emotion": "curious", "pause": 0.32,
+      "layout": "cover", "background": "desk", "art": ["typewriter", "seal"],
+      "sound": "Key tap"
+    },
+    {
+      "name": "Post", "seconds": 1.9,
+      "kicker": "Until you", "title": "SEND ONE.", "note": "02   /   OUTGOING",
+      "line": "Until you send one.", "emotion": "confident", "pause": 0.18,
+      "layout": "card", "transition": "paper", "background": "desk", "art": ["letter", "stamp"],
+      "sound": "Paper slip"
+    },
+    {
+      "name": "Fold", "seconds": 1.8,
+      "kicker": "First,", "title": "FOLD IT.", "note": "03   /   BY HAND",
+      "line": "Give it a fold.", "emotion": "playful", "pause": 0.35,
+      "layout": "orbit", "transition": "iris", "art": ["glider", "seal", "butterfly", "stamp"],
+      "sound": "Flick"
+    },
+    {
+      "name": "Takeoff", "seconds": 2.37,
+      "kicker": "Then,", "title": "LET GO.", "note": "04   /   AIR MAIL",
+      "line": "Then let it fly.", "emotion": "excited", "pause": 0.48,
+      "layout": "flight", "ease": "Smooth", "transition": "push", "art": ["plane", "cloud", "butterfly"],
+      "sound": "Air rush"
+    },
+    {
+      "name": "Journey", "seconds": 1.83,
+      "kicker": "Across the", "title": "MILES.", "note": "05   /   PAR AVION",
+      "line": "Across the miles.", "emotion": "in wonder", "pause": 0.32,
+      "layout": "stamp", "transition": "flash", "background": "desk", "art": ["stamp", "glider"],
+      "sound": "Stamp thud"
+    },
+    {
+      "name": "Arrival", "seconds": 2.4,
+      "kicker": "Make their", "title": "DAY.", "note": "SEND A LETTER",
+      "line": "Make their day. Send a letter.", "emotion": "warm", "pause": 0.2,
+      "layout": "window", "transition": "rise", "art": ["mailbox", "letter", "butterfly"],
+      "sound": "Latch click"
+    }
+  ]
+}

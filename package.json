@@ -1,0 +1,9 @@
+{
+  "name": "matchcut-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional local MP4 renderer for MatchCut Studio",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "1.66.1" }
+}

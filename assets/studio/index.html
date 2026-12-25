@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2056%22%20fill%3D%22%23cbff38%22%3E%3Cpath%20d%3D%22M2%2050%2014%206h14l7%2017L51%206h17L56%2050H43l6-22-18%2018-10-21-6.7%2025Z%22%2F%3E%3Cpath%20d%3D%22m23%2035%205.3%2011.5L19%2050Z%22%2F%3E%3C%2Fsvg%3E">
+<title>MatchCut Studio</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand" aria-label="MatchCut Studio"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 56" fill="#cbff38"><path d="M2 50 14 6h14l7 17L51 6h17L56 50H43l6-22-18 18-10-21-6.7 25Z"/><path d="m23 35 5.3 11.5L19 50Z"/></svg>MatchCut Studio</div>
+  <div class="barline"></div>
+  <div class="project"><button id="title" data-act="rename"><b id="projectName">Untitled</b><i data-i="ChevronDown"></i></button><span id="save" title="Saved on this device"><i data-i="CloudCheck"></i></span></div>
+  <button class="mobileMenu icon" data-menu="Studio" aria-label="Studio menu"><i data-i="Menu"></i></button>
+  <nav><button data-menu="File">File</button><button data-menu="Edit">Edit</button><button data-menu="View">View</button><button data-menu="Help">Help</button></nav>
+  <div class="right"><button id="showcase" data-act="demo" title="Play from the start as the arrangement appears"><i data-i="Sparkles"></i>Showcase</button><button class="icon desktop" data-act="fullscreen" title="Fullscreen" aria-label="Fullscreen"><i data-i="Maximize"></i></button><span class="sep"></span><button class="btn" data-act="import"><i data-i="Plus"></i>Import</button><button class="btn primary" data-act="export"><i data-i="ArrowUpFromLine"></i>Export</button></div>
+</header>
+<main>
+  <div class="desk">
+    <section id="motion">
+      <header><i data-i="Spline"></i><h2>Motion</h2><span id="motionName"></span><span id="pct"></span><button class="icon" data-act="reset" title="Reset scene motion" aria-label="Reset scene motion"><i data-i="RotateCcw"></i></button></header>
+      <div class="scroll motion-scroll">
+        <div id="curve"><svg viewBox="0 0 220 106" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="green" x2="0" y2="1"><stop stop-color="#cbff38" stop-opacity=".22"/><stop offset="1" stop-color="#cbff38" stop-opacity="0"/></linearGradient><clipPath id="elapsed"><rect id="sweep" x="0" y="0" width="0" height="106"/></clipPath></defs>
+          <path id="future" fill="none" stroke="#829f39" stroke-width="1.65" vector-effect="non-scaling-stroke"/>
+          <g clip-path="url(#elapsed)"><path id="area" fill="url(#green)"/><path id="graph" fill="none" stroke="var(--accent)" stroke-width="2.4" vector-effect="non-scaling-stroke"/></g>
+          <path d="M10,18H210" stroke="#aaa" stroke-opacity=".33" stroke-dasharray="3 4"/>
+          <line id="cursor" y1="0" y2="106" stroke="#e1ff92" opacity=".6"/><g id="point"><circle r="9.5" fill="var(--accent)" opacity=".19"/><circle r="4.8" stroke="#111" stroke-width="1.6" fill="var(--accent)" vector-effect="non-scaling-stroke"/></g>
+        </svg></div>
+        <div id="ease"></div>
+        <div class="extras"><button class="adjust" data-act="adjust"><i data-i="Settings2"></i>Transform</button><div id="palette"></div><button class="icon" data-act="colors" title="Reset palette" aria-label="Reset palette"><i data-i="RotateCcw"></i></button></div>
+        <div class="settings-home" hidden><div id="settings"></div></div>
+      </div>
+    </section>
+    <section id="layers">
+        <header><i data-i="Layers"></i><h2>Layers</h2><span class="count" id="layerCount"></span><button data-act="show" class="icon" title="Show all scene layers" aria-label="Show all scene layers"><i data-i="Eye"></i></button></header>
+        <div class="scroll" id="layerList" aria-label="Layer motion and visibility"></div>
+      </section>
+    <section id="code">
+        <header><i data-i="CodeXml"></i><h2>Code</h2><span id="frameNumber" title="Current frame"></span><button class="icon" data-act="code" title="Inspect scene data" aria-label="Inspect scene data"><i data-i="Expand"></i></button></header>
+        <div id="source" class="scroll"></div>
+      </section>
+    <section id="mixer">
+      <header><i data-i="SlidersVertical"></i><h2>Audio mixer</h2>
+      <canvas id="spectrum" width="264" height="56" aria-label="Live audio spectrum"></canvas>
+      <button class="icon" data-act="mixReset" title="Reset track levels" aria-label="Reset levels"><i data-i="RotateCcw"></i></button></header>
+      <div id="sound"></div>
+    </section>
+    <section id="library">
+      <header><i data-i="Grid2X2"></i><h2>Media bin</h2><span class="count" id="assetCount">0</span><button class="icon" data-act="search" title="Search assets" aria-label="Search assets"><i data-i="Search"></i></button></header>
+      <div class="scroll library-scroll">
+        <input id="search" hidden placeholder="Search assets" aria-label="Search assets">
+        <div id="tiles"></div>
+
+      </div>
+    </section>
+    <section id="script">
+      <header><i data-i="FileText"></i><h2>Script</h2><button data-act="copy" class="icon" title="Copy voiceover script" aria-label="Copy voiceover script"><i data-i="Copy"></i></button><button data-act="script" class="icon" title="Edit script and timing" aria-label="Edit script and timing"><i data-i="PencilLine"></i></button></header>
+      <div class="scroll" id="lines"></div>
+      <button class="voice" data-act="voice"><i data-i="Mic"></i>Voice directions <span>Script & timing</span><i data-i="ChevronRight"></i></button>
+    </section>
+  </div>
+  <section id="preview">
+    <header><i data-i="MonitorPlay"></i><h2>Preview</h2><div class="format">1080 × 1920 <span>·</span> 30 fps</div><button class="icon" title="Caption overlay" data-act="cc" aria-label="Caption overlay"><i data-i="Captions"></i></button><button class="icon" title="Focus stage (F)" data-act="focus" aria-label="Focus stage"><i data-i="Expand"></i></button></header>
+    <div class="screen">
+      <div id="ambient"></div>
+      <button class="peek" id="prevCard" data-act="prev" aria-label="Previous scene"><canvas width="288" height="512"></canvas><span><i data-i="ChevronLeft"></i></span></button>
+      <button class="peek" id="nextCard" data-act="next" aria-label="Next scene"><canvas width="288" height="512"></canvas><span><i data-i="ChevronRight"></i></span></button>
+      <canvas id="film" width="810" height="1440" tabindex="0" role="button" aria-label="Play or pause stage"></canvas>
+    </div>
+    <footer><button class="icon" data-act="prev" aria-label="Previous scene"><i data-i="ChevronLeft"></i></button><div id="stageTitle"></div><div id="dots"></div><button class="icon" data-act="next" aria-label="Next scene"><i data-i="ChevronRight"></i></button></footer>
+  </section>
+  <section id="timeline">
+    <div class="transport">
+      <div class="time"><strong id="clock">00:00:00</strong><span>/</span><b id="duration"></b></div>
+      <div class="player">
+        <button class="icon" data-act="start" title="Go to start (Home)" aria-label="Start"><i data-i="SkipBack"></i></button>
+        <button class="icon" data-act="back" title="Back one frame (←)" aria-label="Previous frame"><i data-i="StepBack"></i></button>
+        <button id="play" data-act="play" title="Play (Space)" aria-label="Play"><i data-i="Play"></i></button>
+        <button class="icon" data-act="forward" title="Forward one frame (→)" aria-label="Next frame"><i data-i="StepForward"></i></button>
+        <button class="icon" data-act="end" title="Go to end (End)" aria-label="End"><i data-i="SkipForward"></i></button>
+        <button class="icon enabled" id="loop" data-act="loop" title="Loop playback" aria-label="Loop playback" aria-pressed="true"><i data-i="Repeat2"></i></button>
+        <button id="speed" data-menu="Speed" title="Playback speed">1×</button>
+      </div>
+      <div class="zoom"><button class="icon" id="master" title="Mute all tracks (M)" aria-label="Mute all tracks" data-act="master"><i data-i="Volume2"></i></button><span class="sep"></span><button class="icon" data-act="less" title="Zoom out" aria-label="Zoom out"><i data-i="Minus"></i></button><input type="range" id="zoom" aria-label="Timeline zoom" min="1" max="5" step=".25" value="1"><button class="icon" data-act="more" title="Zoom in" aria-label="Zoom in"><i data-i="Plus"></i></button><button class="icon" data-act="fit" title="Fit timeline" aria-label="Fit timeline"><i data-i="Scan"></i></button></div>
+    </div>
+    <div class="tracks"><div id="keys"></div><div id="view"><div id="rail"><div id="ticks"></div><div id="lanes"></div><div id="head"></div></div></div></div>
+  </section>
+</main>
+<dialog id="dialog"><header><h2 id="modalTitle"></h2><button class="icon" data-act="dismiss" aria-label="Close"><i data-i="X"></i></button></header><div id="body"></div></dialog>
+<div id="menu" hidden></div>
+<div id="toast" role="status"></div>
+<!--BUNDLE-->
+</body></html>
