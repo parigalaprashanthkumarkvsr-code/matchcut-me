@@ -14,7 +14,7 @@ Get the vertical film and a working editing desk in a single HTML file.</p>
 ## Install in Claude
 
 1. Download **MatchCut-Studio.zip** from [the latest release](../../releases/latest). Keep the ZIP intact.
-2. Open Claude's Skills settings and choose **Upload a skill**. Depending on your workspace, this may be under **Customize → Skills** or **Plugins → Add**. Enable the skill and code execution. See [Claude’s installation guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+2. With code execution and file creation enabled, go to **Plugins → Add → Upload plugin** and select the ZIP. If your sidebar shows **Customize**, choose **Customize → Skills → + → Create skill → Upload a skill** instead. Check that MatchCut Studio is enabled. See [Claude’s installation guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 3. Start a new chat, attach any images or narration, and try a prompt below. Download the resulting HTML and open it locally. Chat previews can block scripts or downloads.
 
 ### Claude Code
@@ -64,6 +64,6 @@ The renderer reads the original embedded settings in a fresh profile. For edits 
 
 The generated HTML embeds the media used by the project. Anyone with the file can extract that media. Keep private projects out of public repositories and remove sensitive metadata before sharing. Use trusted HTML files and assets you have permission to use. Claude and any optional external media tools have their own data policies.
 
-[MIT license](LICENSE). The Air Mail sample uses original generated illustrations and instrumental music. Fonts are [Anton](assets/fonts/anton-OFL.txt), [Instrument Serif](assets/fonts/instrument-serif-OFL.txt), [Public Sans](assets/fonts/public-sans-OFL.txt) and [JetBrains Mono](assets/fonts/jetbrains-mono-OFL.txt). Icons come from [Lucide](assets/studio/lucide-LICENSE.txt). Browser export uses [mp4-muxer](assets/studio/muxer-LICENSE.txt).
+[MIT license](LICENSE). The original Air Mail illustrations and instrumental music can be reused and modified on the same terms to the extent that the contributors hold rights. Bundled dependencies retain their licenses. Fonts are [Anton](assets/fonts/anton-OFL.txt), [Instrument Serif](assets/fonts/instrument-serif-OFL.txt), [Public Sans](assets/fonts/public-sans-OFL.txt) and [JetBrains Mono](assets/fonts/jetbrains-mono-OFL.txt). Icons come from [Lucide](assets/studio/lucide-LICENSE.txt). Browser export uses [mp4-muxer](assets/studio/muxer-LICENSE.txt).
 
 An independent project for use with Claude.
